@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ALPINA LAVADO · Monterrey</title>
+  <meta name="description" content="Lavado de carros premium en Monterrey. Detallado, encerado, lavado a domicilio y más. Reserva en un clic." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #6b7280;
+      --accent: #E10600; /* rojo suizo */
+      --container: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(100%, var(--container)); margin-inline: auto; padding-inline: 24px; }
+
+    /* NAV */
+    .nav { position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); border-bottom: 1px solid #eee; z-index: 30; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+    .brand { display: flex; align-items: baseline; gap: 8px; font-weight: 900; }
+    .brand .dot { width: 10px; height: 10px; background: var(--accent); border-radius: 50%; }
+    .brand small { font-weight: 600; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+    .menu { display: flex; gap: 24px; align-items: center; }
+    .menu a { text-transform: uppercase; font-weight: 700; letter-spacing: .12em; font-size: 12px; position: relative; }
+    .menu a::after { content: ""; position: absolute; left: 0; bottom: -8px; height: 2px; width: 0; background: var(--text); transition: width .25s ease; }
+    .menu a:hover::after { width: 100%; }
+    .cta { background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 10px; font-weight: 700; }
+
+    /* HERO */
+    .hero { border-bottom: 1px solid #eee; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; padding: 72px 0; align-items: center; }
+    .kicker { color: var(--accent); text-transform: uppercase; font-weight: 800; letter-spacing: .18em; font-size: 12px; }
+    h1 { font-size: clamp(38px, 7vw, 88px); line-height: 0.95; margin: 12px 0 18px; letter-spacing: -0.02em; font-weight: 900; }
+    .sub { color: var(--muted); max-width: 60ch; font-size: 18px; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; align-items: center; }
+    .btn { border: 2px solid var(--text); padding: 10px 18px; border-radius: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+    .btn:hover { background: var(--text); color: white; }
+    .btn.alt { border-color: var(--accent); color: var(--accent); }
+    .btn.alt:hover { background: var(--accent); color: white; }
+    .hero-img { aspect-ratio: 4/3; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.08); }
+
+    /* SECCIONES */
+    section { padding: 96px 0; }
+    .section-title { display: flex; align-items: center; gap: 18px; margin-bottom: 36px; }
+    .section-title .bar { width: 56px; height: 6px; background: var(--text); }
+    h2 { font-size: clamp(28px, 4.5vw, 48px); margin: 0; font-weight: 900; }
+    .lead { color: var(--muted); max-width: 68ch; }
+
+    /* SERVICIOS */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { border: 1px solid #eee; padding: 22px; border-radius: 20px; background: white; transition: all .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.06); }
+    .price { font-weight: 900; font-size: 24px; }
+    .tag { display: inline-block; background: #f8f8f8; border: 1px solid #eee; padding: 6px 10px; border-radius: 999px; font-size: 12px; color: #444; }
+
+    /* GALERÍA */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: 18px; }
+
+    /* TESTIMONIOS */
+    .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    blockquote { border-left: 6px solid var(--accent); background: white; padding: 18px; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.04); }
+
+    /* CONTACTO */
+    .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+    .form { display: grid; gap: 12px; }
+    .field label { text-transform: uppercase; font-weight: 700; letter-spacing: .12em; font-size: 12px; }
+    input, textarea { padding: 12px 14px; border-radius: 10px; border: 1px solid #e5e7eb; font-size: 16px; }
+    textarea { min-height: 100px; resize: vertical; }
+    .map { border-radius: 14px; overflow: hidden; border: 1px solid #eee; }
+
+    footer { border-top: 1px solid #eee; padding: 24px 0; font-size: 14px; color: #555; text-align: center; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="dot"></span>
+        <span>ALPINA LAVADO</span>
+        <small>Monterrey</small>
+      </a>
+      <div class="menu">
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+        <a class="cta" href="https://wa.me/528118001234" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker">Lavado & Detallado</div>
+        <h1>Perfección suiza, <br>para tu auto en Monterrey.</h1>
+        <p class="sub">Servicio premium de lavado con enfoque en detalle fino, materiales de alto desempeño y una experiencia impecable. En taller o a domicilio.</p>
+        <div class="hero-actions">
+          <a href="#servicios" class="btn">Ver servicios</a>
+          <a href="#contacto" class="btn alt">Reservar ahora</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop" alt="Auto lavado premium" />
+      </div>
+    </div>
+  </header>
+
+  <section id="servicios">
+    <div class="container">
+      <div class="section-title">
+        <div class="bar"></div>
+        <h2>Servicios</h2>
+      </div>
+      <p class="lead">Protege, embellece y prolonga la vida de tu vehículo con productos pH balanceados y microfibra profesional.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Lavado Exterior</h3>
+          <p>Espuma activa, enjuague a presión y secado sin marcas.</p>
+          <span class="price">$249 MXN</span>
+          <span class="tag">45–60 min</span>
+        </article>
+        <article class="card">
+          <h3>Detalle Interior</h3>
+          <p>Aspirado profundo, plásticos hidratados, cristales y ozono opcional.</p>
+          <span class="price">$449 MXN</span>
+          <span class="tag">90 min</span>
+        </article>
+        <article class="card">
+          <h3>Encerado Premium</h3>
+          <p>Descontaminado + cera carnauba o sellador sintético.</p>
+          <span class="price">$799 MXN</span>
+          <span class="tag">120 min</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" style="background:#fafafa;">
+    <div class="container">
+      <div class="section-title">
+        <div class="bar"></div>
+        <h2>Galería</h2>
+      </div>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1520340356584-6ac6330b081a?q=80&w=1600&auto=format&fit=crop" alt="Pulido de faros">
+        <img src="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?q=80&w=1600&auto=format&fit=crop" alt="Secado con microfibra">
+        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1600&auto=format&fit=crop" alt="Detalle de rin">
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="section-title">
+        <div class="bar"></div>
+        <h2>Reserva tu servicio</h2>
+      </div>
+      <div class="contact">
+        <form class="form" onsubmit="event.preventDefault(); alert('¡Gracias! Te contactaremos pronto.');">
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="field">
+            <label for="tel">Teléfono</label>
+            <input id="tel" type="tel" placeholder="81 0000 0000" required>
+          </div>
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" placeholder="Escribe tu mensaje..."></textarea>
+          </div>
+          <button class="btn" type="submit">Enviar</button>
+          <a class="btn alt" href="https://wa.me/528118001234?text=Hola%20quiero%20agendar%20un%20lavado" target="_blank">WhatsApp</a>
+        </form>
+        <div class="map">
+          <iframe title="Mapa Monterrey" src="https://www.google.com/maps?q=Monterrey%2C%20NL&z=12&output=embed" width="100%" height="100%" style="min-height: 360px; border:0;" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> ALPINA LAVADO · Monterrey, N.L. — Hecho con disciplina suiza y cariño regio.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
